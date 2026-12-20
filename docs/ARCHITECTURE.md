@@ -32,3 +32,7 @@ Usar WorkManager quando apropriado para agendamentos. Para capturas longas e vis
 | Desempenho | 8 | 1 | Configurável | 1 s | Habilitável |
 
 Valores de referência sujeitos a testes reais. Evitar ANR, vazamentos, threads abandonadas, leitura integral de arquivos grandes, logs e requisições ilimitados.
+
+## Fundação P01
+
+O [desenho atual](CRIMSON_INTERFACE.md) distribui apresentação, estado e persistência por cinco módulos. A integração futura do motor continua separada. Pacotes informativos em app serão extraídos quando houver lógica de domínio própria. Sem Room, WorkManager, JNI ou serviços Android próprios no P01.

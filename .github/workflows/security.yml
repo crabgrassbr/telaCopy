@@ -1,0 +1,45 @@
+name: P01 security
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: p01-security-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Conferir artefatos e distribuição
+        run: |
+          sha256sum --check gradle/artifacts.sha256
+          echo '81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+          grep -Fx 'distributionSha256Sum=20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78' gradle/wrapper/gradle-wrapper.properties
+          grep -Fx 'distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip' gradle/wrapper/gradle-wrapper.properties
+          git diff --check HEAD
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Conferir ambiente Android
+        run: |
+          java -version
+          sdkmanager "platforms;android-36" "build-tools;35.0.0"
+          ./gradlew --no-daemon --version
+      - name: Executar verificações do projeto
+        shell: bash
+        run: |
+          ./gradlew --no-daemon :app:dependencies --configuration debugRuntimeClasspath | tee dependencies.txt
+          if grep -q ' FAILED' dependencies.txt; then exit 1; fi
+          if git ls-files | grep -Ei '(^|/)(local\.properties|\.env|.+\.(jks|keystore|p12|pem|key))$'; then exit 1; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: success()
+        with:
+          name: telaCopy-security-${{ github.sha }}
+          path: 'dependencies.txt'
+          if-no-files-found: error
+          retention-days: 7

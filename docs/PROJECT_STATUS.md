@@ -24,3 +24,9 @@ Nenhuma correção automática. A auditoria inicial incluiu inspeção local do 
 ## Encerramento documental
 
 Conferir os dez arquivos, referências internas, 54 itens numerados com estado inicial, 15 prompts, identidade, parâmetros Android, revisões, segurança, limitações e preservação dos originais. Registrar os resultados efetivos no relatório de encerramento. A documentação não comprova implementação. Aguardar autorização do proprietário antes de P01 — Foundation. Commit e push dependem de autorizações próprias.
+
+## P01 — Crimson Interface em desenvolvimento
+
+O P00 foi publicado em 038b659. A fundação 0.0.1-dev possui fontes locais para cinco módulos, quatro temas, três perfis, redução de movimento, cinco destinos e preferências. Os três workflows são manuais. Até a Etapa D, houve inspeção estática de hashes, XML, TOML, YAML, scripts e matrizes. Não houve execução de Gradle, testes Android, lint, CI ou instalação no Galaxy A12. O motor continua não integrado. As 54 funcionalidades originais mantêm o estado histórico da matriz até validação e autorização de atualização.
+
+Ver [interface](CRIMSON_INTERFACE.md), [sistema visual](DESIGN_SYSTEM.md), [catálogo](SCREEN_CATALOG.md), [matriz](VISUAL_COMPONENT_MATRIX.md) e [critérios](UI_ACCEPTANCE_CRITERIA.md). Próximo controle obrigatório antes de staging e commit. Cada operação remota depende de autorização individual.

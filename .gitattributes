@@ -1,0 +1,7 @@
+gradlew -text
+gradlew.bat -text
+*.jar binary
+*.ttf binary
+
+# Preservar o SHA-256 da licença original, com CRLF e espaço final na linha 21.
+licenses/SpaceGrotesk-OFL.txt -text whitespace=cr-at-eol,-blank-at-eol

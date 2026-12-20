@@ -26,3 +26,7 @@ Confirmar hashes, artefatos e origens oficiais independentemente antes de distri
 Verificar compatibilidade de Kotlin, Compose, Material 3, Coroutines, Room, WorkManager, AGP, Gradle, Java e SDK antes de fixar versões. Proibidas versões abertas ou inventadas. Registrar origem, versão, licença, integridade e alterações de cada componente.
 
 Preservar GPL-3.0 do projeto, avisos, cabeçalhos e créditos de Xavier Roche e demais autores. A assinatura by @crabgrassbr identifica o telaCopy. Manter LICENSE e preparar oportunamente NOTICE, THIRD_PARTY_NOTICES.md, licenses/, seção no aplicativo, instruções de compilação e código-fonte correspondente. Auditar obrigações inclusive da vinculação estática. Esta relação preliminar não atesta conformidade jurídica.
+
+## P01 — declarações locais
+
+Consultar [catálogo](../gradle/libs.versions.toml), [avisos](../THIRD_PARTY_NOTICES.md) e [hashes](../gradle/artifacts.sha256). Conferir com `sha256sum -c gradle/artifacts.sha256`. Scripts e JAR do Gradle v8.13.0. Validar distribuição BIN 8.13 por distributionSha256Sum em gradle-wrapper.properties contra https://gradle.org/release-checksums/. O Compose BOM 2025.07.00 referencia UI 1.8.3 e Material 3 1.3.2. Conferir versões transitivas no CI antes de declarar compatibilidade prática. A versão de correção de Temurin 17 depende do runner e deve ser registrada no log.

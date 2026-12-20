@@ -15,3 +15,17 @@ Diretrizes aprovadas no P00 para implementação futura. Alterações relevantes
 | ADR-009 | WorkManager quando aplicável | Agendamentos dependem das restrições do Android. Não garantir precisão de horário. |
 
 Detalhes em [arquitetura](ARCHITECTURE.md), [segurança](SECURITY_MODEL.md) e [dependências](DEPENDENCIES.md).
+
+## P01 — implementação inicial sujeita a validação
+
+- ADR-010 — A identidade Crimson evolui a paleta do P00. Restringir texto atenuado e vermelho profundo a usos com contraste adequado.
+- ADR-011 — AGP 8.11.1, Kotlin e Compose Compiler 2.2.21, SDK 36 e JDK 17 para manter a compatibilidade documentada.
+- ADR-012 — Wrapper oficial verificado com distribuição estável Gradle 8.13. O arquivo de propriedades da árvore upstream apontava para RC e foi substituído por configuração própria.
+- ADR-013 — Cinco módulos com responsabilidades atuais. Adiar módulos vazios e separar preferências do desenho.
+- ADR-014 — DataStore Preferences local para três valores sem segredos.
+- ADR-015 — Fluxo unidirecional via ViewModel e StateFlow para evitar estado duplicado em telas.
+- ADR-016 — Canvas e vetores locais para limitar dependências e trabalho em segundo plano.
+- ADR-017 — Perfis visuais independentes dos limites de captura. Redução de movimento prevalece.
+- ADR-018 — Sem permissões declaradas no Manifest da aplicação. Conferir permissões resultantes no APK.
+- ADR-019 — Workflows manuais de leitura, com artefatos debug temporários e sem cache compartilhado.
+- ADR-020 — Catálogo visual separado das 54 funcionalidades. F055–F066 continuam propostas.
