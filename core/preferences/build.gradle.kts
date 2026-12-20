@@ -18,7 +18,7 @@ android {
 kotlin { jvmToolchain(17) }
 
 dependencies {
-    implementation(libs.data)
+    api(libs.data)
     implementation(libs.coroutines)
     testImplementation(libs.junit)
     testImplementation(libs.coroutineTest)
