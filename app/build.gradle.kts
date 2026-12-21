@@ -47,5 +47,4 @@ dependencies {
     androidTestImplementation(libs.runner)
     androidTestImplementation(libs.extJunit)
     androidTestImplementation(libs.uiTest)
-    debugImplementation(libs.uiManifest)
 }

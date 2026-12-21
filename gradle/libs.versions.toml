@@ -28,5 +28,4 @@ junit = "junit:junit:4.13.2"
 runner = "androidx.test:runner:1.6.2"
 extJunit = "androidx.test.ext:junit:1.2.1"
 uiTest = { module = "androidx.compose.ui:ui-test-junit4" }
-uiManifest = { module = "androidx.compose.ui:ui-test-manifest" }
 coroutineTest = "org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2"
